@@ -1,6 +1,6 @@
 services:
   so-crates:
-    image: ghcr.io/dougburks/so-crates:5.3.0@sha256:5aaa7e9c2f74028e0492da649b3b71ec42e8c91dc676a3523fabe20c024e1d0f
+    image: ghcr.io/dougburks/so-crates:5.4.0@sha256:27c8de01f69413c965d45139a2465183bedc15564ce74d94f244e3967665efae
     container_name: so-crates
     hostname: so-crates
     restart: unless-stopped
