@@ -5,6 +5,7 @@ services:
     mac_address: "02:42:ac:10:0f:1b"
     environment:
       - TZ=America/Los_Angeles
+      - RECYCLARR_API_KEY=${RECYCLARR_API_KEY}
     volumes:
       - /opt/appdata/recyclarr:/config
     networks:
