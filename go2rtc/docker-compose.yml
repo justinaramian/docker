@@ -1,6 +1,6 @@
 services:
   go2rtc:
-    image: alexxit/go2rtc:1.10.0
+    image: alexxit/go2rtc:1.10.0@sha256:1908d097d1747e52abc5d17b337869d8bc7c3929938b7d26606550b23287752f
     container_name: go2rtc
     restart: unless-stopped
     environment:
