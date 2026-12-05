@@ -1,0 +1,6 @@
+streams:
+  side_gate: rtspx://10.1.1.1:7441/${SIDE_GATE_TOKEN}
+  driveway: rtspx://10.1.1.1:7441/${DRIVEWAY_TOKEN}
+  bentley: rtspx://10.1.1.1:7441/${BENTLEY_TOKEN}
+  front_door: rtspx://10.1.1.1:7441/${FRONT_DOOR_TOKEN}
+  garage: rtspx://10.1.1.1:7441/${GARAGE_TOKEN}

@@ -1,0 +1,22 @@
+services:
+  go2rtc:
+    image: alexxit/go2rtc:1.10.0
+    container_name: go2rtc
+    restart: unless-stopped
+    environment:
+      - TZ=America/Los_Angeles
+      - SIDE_GATE_TOKEN=${SIDE_GATE_TOKEN}
+      - DRIVEWAY_TOKEN=${DRIVEWAY_TOKEN}
+      - BENTLEY_TOKEN=${BENTLEY_TOKEN}
+      - FRONT_DOOR_TOKEN=${FRONT_DOOR_TOKEN}
+      - GARAGE_TOKEN=${GARAGE_TOKEN}
+    volumes:
+      - ./go2rtc.yaml:/config/go2rtc.yaml
+    networks:
+      macvlan_servers:
+        ipv4_address: 10.1.30.39
+        mac_address: 02:42:0a:01:1e:27
+
+networks:
+  macvlan_servers:
+    external: true
