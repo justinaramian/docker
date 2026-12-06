@@ -3,6 +3,12 @@ services:
     image: ghcr.io/getarcaneapp/manager:v3.2.1@sha256:6901d20e2467685f152f649d0cccd3e6dd48ae1e44578b75139c4ac7920620f6
     container_name: arcane
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "/app/arcane", "health", "--timeout", "5s"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
     cgroup: host
     environment:
       - ARCANE_APP_URL=${APP_URL}

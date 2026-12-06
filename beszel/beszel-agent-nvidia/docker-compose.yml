@@ -3,6 +3,12 @@ services:
     image: henrygd/beszel-agent-nvidia:0.21.2@sha256:f0827a69859ee2fd8fdb213f9be69d0246dde1cb36ee8266bc52ae24f2db9a4f
     container_name: beszel-agent
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "/agent", "health"]
+      interval: 120s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
     network_mode: host
     volumes:
       - /opt/stacks/beszel-agent/data:/var/lib/beszel-agent
