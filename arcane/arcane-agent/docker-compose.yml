@@ -3,6 +3,12 @@ services:
     image: ghcr.io/getarcaneapp/agent:v3.2.1@sha256:87473da8b4b89fc01fde0fae2148faf8a667b3ccd651438c04802e1703bd3309
     container_name: arcane-agent
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "./arcane-agent", "health", "--timeout", "5s"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
     ports:
       - "3553:3553"
     environment:
