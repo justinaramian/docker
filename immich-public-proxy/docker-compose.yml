@@ -13,6 +13,12 @@ services:
       IMMICH_URL: http://10.1.30.46:2283
       PUBLIC_BASE_URL: https://shared-photos.${DOMAIN}
     restart: always
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:3000/share/healthcheck"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
 
 networks:
   macvlan_dmz:

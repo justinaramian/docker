@@ -3,6 +3,12 @@ services:
     image: alexxit/go2rtc:1.10.0@sha256:1908d097d1747e52abc5d17b337869d8bc7c3929938b7d26606550b23287752f
     container_name: go2rtc
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:1984/api"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
     environment:
       - TZ=America/Los_Angeles
       - SIDE_GATE_TOKEN=${SIDE_GATE_TOKEN}

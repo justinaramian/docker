@@ -4,5 +4,11 @@ services:
     hostname: 13ft
     image: ghcr.io/wasi-master/13ft:0.5.0@sha256:a43146f6b6e6d4b2b516baaa5773707e8ce4611a3d2c54c882377104ade89a0f
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:5000/"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
     ports:
       - "5000:5000"

@@ -12,6 +12,12 @@ services:
     networks:
       - audiomuse
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "audiomuse", "-d", "audiomusedb"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
 
   audiomuse-ai-flask:
     image: ghcr.io/neptunehub/audiomuse-ai:3.8.0-nvidia@sha256:ba1a5cd7b8cde93c6d56e3444485e411c90545c3f52a1ddf802129028e226389
@@ -37,6 +43,12 @@ services:
     depends_on:
       - postgres
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8000/"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
     deploy:
       resources:
         reservations:

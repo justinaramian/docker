@@ -3,6 +3,12 @@ services:
     image: mariadb:11.8@sha256:f9c8e1499321d4fef75cd16828bfa6e64a108710ab50c27a27e27812f22afc24
     container_name: phpipam-db
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
     command: --innodb-buffer-pool-size=256M
     environment:
       TZ: America/Los_Angeles
@@ -20,6 +26,12 @@ services:
     image: phpipam/phpipam-www:v1.9.2@sha256:6517c0f800683c36100eaa8567f1108b43c48655b5c37786fbd1eba384734671
     container_name: phpipam-www
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:80/"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
     depends_on:
       - phpipam-db
     environment:
