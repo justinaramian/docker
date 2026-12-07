@@ -1,6 +1,6 @@
 services:
   beets:
-    image: ghcr.io/linuxserver/beets:2.14.1-ls354@sha256:99582f104d04241b46a4a7071d424d0529800f9e3d04baa36db47b5e8cda6e96
+    image: ghcr.io/linuxserver/beets:2.15.0-ls364@sha256:2744bef471b92c01f9868dc7c3b9838933cccf137388ef82935f63c29e9b4f47
     container_name: beets
     mac_address: "02:42:ac:10:0f:22"
     dns:
