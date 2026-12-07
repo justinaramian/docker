@@ -16,6 +16,7 @@ services:
       - BENTLEY_TOKEN=${BENTLEY_TOKEN}
       - FRONT_DOOR_TOKEN=${FRONT_DOOR_TOKEN}
       - GARAGE_TOKEN=${GARAGE_TOKEN}
+      - BACKYARD_TOKEN=${BACKYARD_TOKEN}
     volumes:
       - ./go2rtc.yaml:/config/go2rtc.yaml
     networks:
