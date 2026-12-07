@@ -4,3 +4,4 @@ streams:
   bentley: rtspx://10.1.1.1:7441/${BENTLEY_TOKEN}
   front_door: rtspx://10.1.1.1:7441/${FRONT_DOOR_TOKEN}
   garage: rtspx://10.1.1.1:7441/${GARAGE_TOKEN}
+  backyard: rtspx://10.1.1.1:7441/${BACKYARD_TOKEN}
