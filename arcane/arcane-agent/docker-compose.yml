@@ -1,6 +1,6 @@
 services:
   arcane-agent:
-    image: ghcr.io/getarcaneapp/agent:v3.2.1@sha256:87473da8b4b89fc01fde0fae2148faf8a667b3ccd651438c04802e1703bd3309
+    image: ghcr.io/getarcaneapp/agent:v3.3.1@sha256:1ff55ae55b2aebd1053004e5f792689c05e1b8d169fc9db53b5def932b3dbfb2
     container_name: arcane-agent
     restart: unless-stopped
     healthcheck:
