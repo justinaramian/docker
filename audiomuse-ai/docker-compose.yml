@@ -20,7 +20,7 @@ services:
       start_period: 120s
 
   audiomuse-ai-flask:
-    image: ghcr.io/neptunehub/audiomuse-ai:3.8.0-nvidia@sha256:ba1a5cd7b8cde93c6d56e3444485e411c90545c3f52a1ddf802129028e226389
+    image: ghcr.io/neptunehub/audiomuse-ai:3.8.1-nvidia@sha256:4bdf4b4adfc96ea3a0b81c4cca4c67990eb24fe8e32eae7d68ec593ac3744728
     container_name: audiomuse-ai-flask-app
     environment:
       SERVICE_TYPE: flask
@@ -58,7 +58,7 @@ services:
               capabilities: [gpu]
 
   audiomuse-ai-worker:
-    image: ghcr.io/neptunehub/audiomuse-ai:3.8.0-nvidia@sha256:ba1a5cd7b8cde93c6d56e3444485e411c90545c3f52a1ddf802129028e226389
+    image: ghcr.io/neptunehub/audiomuse-ai:3.8.1-nvidia@sha256:4bdf4b4adfc96ea3a0b81c4cca4c67990eb24fe8e32eae7d68ec593ac3744728
     container_name: audiomuse-ai-worker-instance
     environment:
       SERVICE_TYPE: worker
