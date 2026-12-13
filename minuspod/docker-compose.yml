@@ -1,6 +1,6 @@
 services:
   minuspod:
-    image: ttlequals0/minuspod:2.104.8@sha256:07252775981a5d57fe42ce550d168257d2aa66d9282565e1a38495e867010a71
+    image: ttlequals0/minuspod:2.104.20@sha256:984b25d6f4250aac53b94398625888d602c6708266f8672739e35a1341ebe4a0
     container_name: minuspod
     platform: linux/amd64
     hostname: minuspod
