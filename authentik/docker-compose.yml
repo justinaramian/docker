@@ -20,7 +20,7 @@ services:
         ipv4_address: 172.16.98.60
         mac_address: "02:42:98:00:00:60"
   server:
-    image: ghcr.io/goauthentik/server:2026.11.0@sha256:2621c13c611ef730d1c8bbc807bd4d7e2e786738347352f1c9cc05dcbd005398
+    image: ghcr.io/goauthentik/server:2026.11.1@sha256:14657b22a2a406c7f33bf4884c6bef5ae69ac328fd9e8df183adccd9b28f1c9d
     container_name: authentik-server
     restart: unless-stopped
     command: server
@@ -45,7 +45,7 @@ services:
         ipv4_address: 172.16.98.62
         mac_address: "02:42:98:00:00:62"
   worker:
-    image: ghcr.io/goauthentik/server:2026.11.0@sha256:2621c13c611ef730d1c8bbc807bd4d7e2e786738347352f1c9cc05dcbd005398
+    image: ghcr.io/goauthentik/server:2026.11.1@sha256:14657b22a2a406c7f33bf4884c6bef5ae69ac328fd9e8df183adccd9b28f1c9d
     container_name: authentik-worker
     restart: unless-stopped
     command: worker
