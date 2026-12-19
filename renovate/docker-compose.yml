@@ -1,6 +1,6 @@
 services:
   renovate:
-    image: renovate/renovate:45.32.5@sha256:96a5f517a981449ae2096c5c773056b333909859c26de77a5231af22511254ec
+    image: renovate/renovate:45.43.5@sha256:56a9f35bddccdc57cd512db4c3e6a3a9f93cf2f875e12228c7bfdba41105c98c
     container_name: renovate
     hostname: renovate
     restart: unless-stopped
