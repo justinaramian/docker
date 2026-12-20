@@ -23,7 +23,7 @@ services:
       - phpipam-backend
 
   phpipam-www:
-    image: phpipam/phpipam-www:v1.9.4@sha256:f60460d30b5913022cb935fc5502c0917b890c5f91e43a4ea6b2dfaba478f41c
+    image: phpipam/phpipam-www:v1.9.4@sha256:9e5c55237188d3321bb2ac0e1d192a3b98367ff79744e3abdb011d2c5ca7a583
     container_name: phpipam-www
     restart: unless-stopped
     healthcheck:
@@ -53,7 +53,7 @@ services:
         mac_address: 02:42:0a:01:1e:28
 
   phpipam-cron:
-    image: phpipam/phpipam-cron:v1.9.4@sha256:d8515b34a9d02874637b6758bebabec890b2a498e818a7ff59157d72f872783a
+    image: phpipam/phpipam-cron:v1.9.4@sha256:6c238a78b4d80844206a0f4edb7d5b5bb43e718a3a7b730fd38e44408dd3e0ab
     container_name: phpipam-cron
     restart: unless-stopped
     depends_on:
