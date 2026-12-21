@@ -44,6 +44,7 @@ services:
       PAPERLESS_APPS: allauth.socialaccount.providers.openid_connect
       PAPERLESS_SOCIALACCOUNT_PROVIDERS: ${PAPERLESS_SOCIALACCOUNT_PROVIDERS}
       PAPERLESS_SOCIAL_AUTO_SIGNUP: "true"
+      PAPERLESS_SOCIAL_ACCOUNT_SYNC_GROUPS: "true"
     volumes:
       - /opt/stacks/paperless-ngx/data:/usr/src/paperless/data
       - /mnt/nas/documents/media:/usr/src/paperless/media
