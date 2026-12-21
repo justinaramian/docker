@@ -38,13 +38,15 @@ services:
       PAPERLESS_URL: ${PAPERLESS_URL}
       PAPERLESS_TIME_ZONE: America/Los_Angeles
       PAPERLESS_OCR_LANGUAGE: eng
-      PAPERLESS_CONSUMER_POLLING: 60
+      PAPERLESS_CONSUMER_POLLING_INTERVAL: 60
       USERMAP_UID: 1000
       USERMAP_GID: 1000
       PAPERLESS_APPS: allauth.socialaccount.providers.openid_connect
       PAPERLESS_SOCIALACCOUNT_PROVIDERS: ${PAPERLESS_SOCIALACCOUNT_PROVIDERS}
       PAPERLESS_SOCIAL_AUTO_SIGNUP: "true"
       PAPERLESS_SOCIAL_ACCOUNT_SYNC_GROUPS: "true"
+      PAPERLESS_DISABLE_REGULAR_LOGIN: "true"
+      PAPERLESS_REDIRECT_LOGIN_TO_SSO: "true"
     volumes:
       - /opt/stacks/paperless-ngx/data:/usr/src/paperless/data
       - /mnt/nas/documents/media:/usr/src/paperless/media
