@@ -1,0 +1,27 @@
+services:
+  brother-scan:
+    image: ghcr.io/lacuna-systems/brother-scan-to-paperless:brscan4-1.2.1
+    container_name: brother-scan
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    cap_add:
+      - DAC_OVERRIDE
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      PRINTER_IP: ${PRINTER_IP}
+      HOST_IP: ${HOST_IP}
+      SCANNER_MODEL: ${SCANNER_MODEL}
+      CONSUME_DIR: /consume
+      SOURCE: auto
+    volumes:
+      - /mnt/nas/documents/consume:/consume
+    networks:
+      macvlan_servers:
+        ipv4_address: 10.1.30.37
+        mac_address: 02:42:0a:01:1e:25
+
+networks:
+  macvlan_servers:
+    external: true
