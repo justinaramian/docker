@@ -1,6 +1,6 @@
 services:
   brother-scan:
-    image: ghcr.io/lacuna-systems/brother-scan-to-paperless:brscan4-1.2.1
+    image: ghcr.io/lacuna-systems/brother-scan-to-paperless:brscan4-1.2.1@sha256:86426649b5d3100e203030c2b3597658c1765a984a3bd8a8b154eb9649f6e2c7
     container_name: brother-scan
     restart: unless-stopped
     healthcheck:
@@ -29,7 +29,7 @@ services:
         mac_address: 02:42:0a:01:1e:25
 
   brother-scan-duplex:
-    image: ghcr.io/lacuna-systems/brother-scan-to-paperless:brscan4-1.2.1
+    image: ghcr.io/lacuna-systems/brother-scan-to-paperless:brscan4-1.2.1@sha256:86426649b5d3100e203030c2b3597658c1765a984a3bd8a8b154eb9649f6e2c7
     container_name: brother-scan-duplex
     restart: unless-stopped
     healthcheck:
