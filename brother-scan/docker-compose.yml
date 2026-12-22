@@ -3,6 +3,12 @@ services:
     image: ghcr.io/lacuna-systems/brother-scan-to-paperless:brscan4-1.2.1
     container_name: brother-scan
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import sys,os; d=''.join(open(f).read() for f in ('/proc/net/udp','/proc/net/udp6') if os.path.exists(f)); sys.exit(0 if ':D68D ' in d.upper() else 1)"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
     cap_drop:
       - ALL
     cap_add:
@@ -26,6 +32,12 @@ services:
     image: ghcr.io/lacuna-systems/brother-scan-to-paperless:brscan4-1.2.1
     container_name: brother-scan-duplex
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import sys,os; d=''.join(open(f).read() for f in ('/proc/net/udp','/proc/net/udp6') if os.path.exists(f)); sys.exit(0 if ':D68D ' in d.upper() else 1)"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
     cap_drop:
       - ALL
     cap_add:
