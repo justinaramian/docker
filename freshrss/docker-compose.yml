@@ -3,6 +3,10 @@ services:
     image: ghcr.io/linuxserver/freshrss:1.31.0-ls334@sha256:10fc96b186000e1015c9694878f15fa8cf913ca8385dbdaca178d4a1351f7f9e
     container_name: fresh-rss
     restart: unless-stopped
+    mac_address: 02:42:0a:01:1e:22
+    networks:
+      macvlan_servers:
+        ipv4_address: 10.1.30.34
     healthcheck:
       test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:80/"]
       interval: 60s
@@ -15,8 +19,6 @@ services:
       TZ: "America/Los_Angeles"
     volumes:
       - freshrss_config:/config
-    ports:
-      - "0.0.0.0:32769:80"
     logging:
       driver: json-file
       options:
@@ -25,3 +27,7 @@ services:
 
 volumes:
   freshrss_config: {}
+
+networks:
+  macvlan_servers:
+    external: true
