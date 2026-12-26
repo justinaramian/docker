@@ -11,8 +11,11 @@ services:
       - UN_SONARR_0_API_KEY=${SONARR_API_KEY}
       - UN_LIDARR_0_URL=http://172.16.15.23:8686
       - UN_LIDARR_0_API_KEY=${LIDARR_API_KEY}
+      - UN_LIDARR_0_SPLIT_FLAC=true
+      - UN_LIDARR_0_PROTOCOLS=torrent,TorrentDownloadProtocol,usenet,UsenetDownloadProtocol
     volumes:
       - /mnt/nas/downloads:/downloads
+      - /mnt:/mnt:rslave
     networks:
       macvlan_media:
         ipv4_address: 172.16.15.28
