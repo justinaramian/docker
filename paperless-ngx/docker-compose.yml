@@ -69,6 +69,7 @@ services:
       PAPERLESS_PRE_CONSUME_SCRIPT: /usr/src/paperless/scripts/pre-consume.sh
       PAPERLESS_POST_CONSUME_SCRIPT: /usr/src/paperless/scripts/post-consume.py
       PAPERLESS_SCRIPT_TOKEN: ${PAPERLESS_SCRIPT_TOKEN}
+      PAPERLESS_TRAIN_TASK_CRON: disable
     volumes:
       - /opt/stacks/paperless-ngx/data:/usr/src/paperless/data
       - /mnt/nas/documents/media:/usr/src/paperless/media
