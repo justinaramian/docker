@@ -65,11 +65,13 @@ services:
       PAPERLESS_REDIRECT_LOGIN_TO_SSO: "true"
       PAPERLESS_CONSUMER_RECURSIVE: "true"
       PAPERLESS_CONSUMER_ENABLE_COLLATE_DOUBLE_SIDED: "true"
+      PAPERLESS_PRE_CONSUME_SCRIPT: /usr/src/paperless/scripts/pre-consume.sh
     volumes:
       - /opt/stacks/paperless-ngx/data:/usr/src/paperless/data
       - /mnt/nas/documents/media:/usr/src/paperless/media
       - /mnt/nas/documents/consume:/usr/src/paperless/consume
       - /mnt/nas/documents/export:/usr/src/paperless/export
+      - /opt/stacks/paperless-ngx/scripts:/usr/src/paperless/scripts:ro
     networks:
       paperless-internal:
       macvlan_servers:
