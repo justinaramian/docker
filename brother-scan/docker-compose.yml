@@ -21,6 +21,7 @@ services:
       SCANNER_MODEL: ${SCANNER_MODEL}
       CONSUME_DIR: /consume
       SOURCE: auto
+      FORMAT: pdf
     volumes:
       - /mnt/nas/documents/consume:/consume
     networks:
