@@ -1,6 +1,6 @@
 services:
   beszel-agent:
-    image: henrygd/beszel-agent-nvidia:0.21.2@sha256:f0827a69859ee2fd8fdb213f9be69d0246dde1cb36ee8266bc52ae24f2db9a4f
+    image: henrygd/beszel-agent-nvidia:0.22.0@sha256:282263f3fb5c9780c289ef964d918ccb03b58a86d8e7a9ed089d1217a8f23032
     container_name: beszel-agent
     restart: unless-stopped
     healthcheck:
