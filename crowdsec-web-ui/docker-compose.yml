@@ -1,6 +1,6 @@
    services:
      crowdsec-web-ui:
-       image: ghcr.io/theduffman85/crowdsec-web-ui:2026.12.14@sha256:1550cc8548aaced81a5fc7742e67b154cef2f2ce0c3eb2e4be7479e46ed20d5c
+       image: ghcr.io/theduffman85/crowdsec-web-ui:2027.1.1@sha256:5b195115a573b66253d007132eca09a713004417423ac7bcac805b75e87f612e
        container_name: crowdsec-web-ui
        hostname: crowdsec-web-ui
        restart: unless-stopped
